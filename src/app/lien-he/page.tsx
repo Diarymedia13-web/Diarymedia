@@ -4,7 +4,7 @@ import { site } from "@/lib/site";
 import { faqs } from "@/lib/services";
 import { Container, SectionHead, SectionLabel } from "@/components/ui";
 import { PageHero } from "@/components/blocks";
-import ContactForm from "@/components/contact-form";
+import LeadForm from "@/components/v2/lead-form";
 import ProductionWall from "@/components/production-wall";
 
 export const metadata: Metadata = {
@@ -144,7 +144,7 @@ export default function ContactPage() {
           </div>
 
           <div className="lg:col-span-7 lg:col-start-6">
-            <ContactForm />
+            <LeadForm />
           </div>
         </div>
       </Container>

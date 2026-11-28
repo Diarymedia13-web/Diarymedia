@@ -37,6 +37,8 @@ export function ButtonLink({
   className,
   external,
   onClick,
+  track,
+  trackPackage,
 }: {
   href: string;
   children: ReactNode;
@@ -44,7 +46,13 @@ export function ButtonLink({
   className?: string;
   external?: boolean;
   onClick?: () => void;
+  /** Gắn nhãn đo lường: gửi sự kiện `cta_click` kèm nhãn này (xem ClickTracker). */
+  track?: string;
+  trackPackage?: string;
 }) {
+  const trackAttrs = track
+    ? { "data-track": "cta_click", "data-track-label": track, "data-track-package": trackPackage }
+    : {};
   // `inline-flex` nằm trong base nên đừng truyền `hidden` qua className —
   // hai utility cùng thuộc tính `display` sẽ đá nhau. Muốn ẩn thì bọc nút
   // trong một phần tử cha có `hidden md:block`.
@@ -95,6 +103,7 @@ export function ButtonLink({
         rel="noopener noreferrer"
         onClick={onClick}
         className={cx(base, variants[variant], className)}
+        {...trackAttrs}
       >
         {inner}
       </a>
@@ -102,7 +111,7 @@ export function ButtonLink({
   }
 
   return (
-    <Link href={href} onClick={onClick} className={cx(base, variants[variant], className)}>
+    <Link href={href} onClick={onClick} className={cx(base, variants[variant], className)} {...trackAttrs}>
       {inner}
     </Link>
   );

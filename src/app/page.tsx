@@ -4,8 +4,18 @@ import { ArrowRight, Check } from "lucide-react";
 import { site } from "@/lib/site";
 import { solutionServices, productionServices, processSteps, tracks } from "@/lib/services";
 import { ButtonLink, Container, SectionHead, SectionLabel } from "@/components/ui";
-import { ClientMarquee, CtaBlock, FeaturedWork, ServiceCard } from "@/components/blocks";
+import { ClientMarquee, FeaturedWork } from "@/components/blocks";
 import StatBand from "@/components/stat-band";
+import {
+  HomeAiAgent,
+  HomeDiaryOne,
+  HomeDoMi,
+  HomeEcosystem,
+  HomeLead,
+  HomeMarketing,
+  HomePillars,
+  HomePricing,
+} from "@/components/v2/home-sections";
 import Timecode from "@/components/timecode";
 
 /* Đúng 5 mảng ghi trên ảnh bìa chính thức, thêm AI là hướng đi mới — không
@@ -68,11 +78,11 @@ export default function HomePage() {
               dung đó thành một hệ thống truyền thông đo được bằng khách hàng và doanh thu.
             </p>
             <div className="flex flex-wrap gap-3">
-              <ButtonLink href="/he-sinh-thai/" variant="solid">
-                Khám phá Hệ Sinh Thái DIARY
+              <ButtonLink href="/marketing-thue-ngoai/" variant="solid" track="Home hero · Thuê phòng Marketing">
+                Thuê phòng Marketing
               </ButtonLink>
-              <ButtonLink href="/du-an/" variant="outline-ink">
-                Xem dự án
+              <ButtonLink href="/ai-agent/" variant="outline-ink" track="Home hero · Xây dựng nhân sự AI">
+                Xây dựng nhân sự AI
               </ButtonLink>
             </div>
           </div>
@@ -92,56 +102,13 @@ export default function HomePage() {
 
       <ClientMarquee />
 
-      {/* ================= ĐỊNH VỊ ================= */}
-      <Container className="mt-16 sm:mt-24">
-        <SectionHead
-          label="Đằng sau mỗi thương hiệu"
-          title={
-            <>
-              Kiến tạo nội dung,
-              <br />
-              kết nối thành công
-            </>
-          }
-          lead={
-            <>
-              Hơn bốn năm đứng sau hàng nghìn dự án, chúng tôi nhận ra thứ doanh nghiệp Việt Nam
-              thiếu không phải một video đẹp — mà là một hệ thống truyền thông chạy được: từ thông
-              điệp, kênh phân phối cho tới cách đo lường hiệu quả kinh doanh.
-            </>
-          }
-          cta={
-            <ButtonLink href="/ve-chung-toi/" variant="solid">
-              Câu chuyện Diary Media
-            </ButtonLink>
-          }
-          group="intro"
-        />
-
-        <div className="mt-14 grid gap-5 sm:grid-cols-3">
-          {[
-            { src: "/images/work/aodai-02.webp", alt: "Khung hình từ dự án fashion film Áo Dài “Yên”" },
-            { src: "/images/work/coffee-05.webp", alt: "Ảnh thương hiệu cho dự án cà phê Agreco" },
-            { src: "/images/work/food-02.webp", alt: "Ảnh ẩm thực thương mại cho thương hiệu Lê Gia" },
-          ].map((img, i) => (
-            <div
-              key={img.src}
-              data-reveal
-              data-reveal-group="intro-imgs"
-              className="relative aspect-[4/5] overflow-hidden rounded-block border border-line"
-            >
-              <Image
-                src={img.src}
-                alt={img.alt}
-                fill
-                sizes="(max-width: 640px) 100vw, 33vw"
-                className="object-cover transition-transform duration-700 hover:scale-105"
-                data-parallax={i === 1 ? "10" : "6"}
-              />
-            </div>
-          ))}
-        </div>
-      </Container>
+      {/* ================= 02–08 · ĐỊNH VỊ MỚI (11/2026) ================= */}
+      <HomePillars />
+      <HomeMarketing />
+      <HomeDoMi />
+      <HomeAiAgent />
+      <HomeDiaryOne />
+      <HomeEcosystem />
 
       {/* ================= HAI DÒNG DỊCH VỤ ================= */}
       <Container className="mt-24 sm:mt-32">
@@ -264,31 +231,8 @@ export default function HomePage() {
         </div>
       </Container>
 
-      {/* ================= GIẢI PHÁP NỔI BẬT ================= */}
-      <Container className="mt-24 sm:mt-32">
-        <SectionHead
-          label="Giải pháp doanh nghiệp"
-          title={
-            <>
-              Truyền thông vận hành
-              <br />
-              như một hệ thống
-            </>
-          }
-          lead="Sáu mảng dưới đây được thiết kế để ghép vào nhau. Bạn có thể bắt đầu từ một mảng và mở rộng dần theo tốc độ tăng trưởng của doanh nghiệp."
-          group="solutions"
-        />
-        <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {solutionServices.map((s) => (
-            <ServiceCard key={s.slug} service={s} group="solutions-cards" />
-          ))}
-        </div>
-        <div className="mt-10" data-reveal>
-          <ButtonLink href="/giai-phap/" variant="solid">
-            Tìm hiểu toàn bộ giải pháp
-          </ButtonLink>
-        </div>
-      </Container>
+      {/* ================= TỔNG QUAN BẢNG GIÁ ================= */}
+      <HomePricing />
 
       {/* ================= QUY TRÌNH ================= */}
       <Container className="mt-24 sm:mt-32">
@@ -387,52 +331,6 @@ export default function HomePage() {
         </ul>
       </Container>
 
-      {/* ================= GIÁ TRỊ CỐT LÕI ================= */}
-      <Container className="mt-24 sm:mt-32">
-        <div className="grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <SectionLabel className="mb-5" data-reveal>
-              Tại sao chọn Diary Media
-            </SectionLabel>
-            <h2 className="t-h2" data-reveal data-reveal-group="values">
-              Tốc độ.
-              <br />
-              Sáng tạo.
-              <br />
-              <span className="text-gradient-brand">Chất lượng.</span>
-            </h2>
-            <p className="t-lead mt-7 max-w-md" data-reveal data-reveal-group="values">
-              Ba giá trị này không phải khẩu hiệu treo tường. Chúng là ba cam kết chúng tôi bị đo
-              lường trên từng dự án.
-            </p>
-            <div className="mt-8" data-reveal data-reveal-group="values">
-              <ButtonLink href="/lien-he/" variant="solid">
-                Bắt đầu dự án
-              </ButtonLink>
-            </div>
-          </div>
-
-          <div className="flex flex-col lg:col-span-6 lg:col-start-7">
-            {site.values.map((v) => (
-              <div
-                key={v.no}
-                data-reveal
-                data-reveal-group="values-list"
-                className="group border-t border-line py-8 transition-colors last:border-b hover:border-brand/40"
-              >
-                <div className="flex items-baseline gap-5">
-                  <span className="t-label text-brand">#{v.no}</span>
-                  <div>
-                    <h3 className="t-h3">{v.title}</h3>
-                    <p className="mt-3 text-[15px] leading-relaxed text-fg-muted">{v.body}</p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </Container>
-
       {/* ================= FOUNDER ================= */}
       <Container className="mt-24 sm:mt-32">
         <div className="grid items-center gap-10 overflow-hidden rounded-hero border border-line bg-ink-2/55 backdrop-blur-sm lg:grid-cols-12">
@@ -492,7 +390,7 @@ export default function HomePage() {
         </div>
       </Container>
 
-      <CtaBlock />
+      <HomeLead />
     </>
   );
 }

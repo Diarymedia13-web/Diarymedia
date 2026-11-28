@@ -2,29 +2,10 @@ import Link from "next/link";
 import Image from "next/image";
 import { Phone, Mail, Facebook, MapPin } from "lucide-react";
 import { site } from "@/lib/site";
+import { footerColumns } from "@/content/navigation";
 import { Container, SectionLabel } from "./ui";
 
-const columns = [
-  {
-    title: "Giải pháp",
-    links: [
-      { href: "/giai-phap/#giai-phap-doanh-nghiep", label: "Giải pháp doanh nghiệp" },
-      { href: "/giai-phap/#san-xuat-sang-tao", label: "Sản xuất sáng tạo" },
-      { href: "/giai-phap/#quy-trinh", label: "Quy trình làm việc" },
-      { href: "/giai-phap/#cau-hoi-thuong-gap", label: "Câu hỏi thường gặp" },
-    ],
-  },
-  {
-    title: "Công ty",
-    links: [
-      { href: "/ve-chung-toi/", label: "Về Diary Media" },
-      { href: "/ve-chung-toi/#founder", label: "Founder" },
-      { href: "/du-an/", label: "Dự án tiêu biểu" },
-      { href: "/he-sinh-thai/", label: "Hệ Sinh Thái DIARY" },
-      { href: "/lien-he/", label: "Liên hệ hợp tác" },
-    ],
-  },
-];
+const columns = footerColumns;
 
 export default function SiteFooter() {
   const year = new Date().getFullYear();
@@ -40,7 +21,7 @@ export default function SiteFooter() {
       <Container className="relative">
         <div className="grid gap-12 lg:grid-cols-12">
           {/* Cột thương hiệu */}
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-3">
             <Link href="/" className="flex w-fit items-center" aria-label={site.name}>
               <Image
                 src="/images/brand/diary-logo.png"

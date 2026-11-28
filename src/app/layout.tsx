@@ -8,6 +8,7 @@ import ChatWidget from "@/components/chat-widget";
 import DimoAssistant from "@/components/dimo/dimo-assistant";
 import MotionProvider from "@/components/motion-provider";
 import AmbientBackground from "@/components/ambient-background";
+import ClickTracker from "@/components/v2/click-tracker";
 import "./globals.css";
 
 /* Cả ba font đều nạp subset `vietnamese` để dấu tiếng Việt hiển thị đúng,
@@ -51,6 +52,11 @@ export const metadata: Metadata = {
     "thiết kế website doanh nghiệp",
     "chạy quảng cáo",
     "AI cho doanh nghiệp",
+    "phòng Marketing thuê ngoài",
+    "AI Agent cho doanh nghiệp",
+    "nhân sự AI",
+    "ĐỖ MI AI Agent",
+    "DIARY ONE",
     "Diary Media",
   ],
   authors: [{ name: site.name }],
@@ -132,6 +138,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <FloatingCta />
         <ChatWidget />
         <DimoAssistant />
+        <ClickTracker />
       </body>
     </html>
   );

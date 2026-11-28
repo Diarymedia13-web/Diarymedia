@@ -4,17 +4,10 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Menu, X, Phone } from "lucide-react";
+import { Menu, X, Phone, ChevronDown } from "lucide-react";
 import { site } from "@/lib/site";
+import { mainNav, type NavItem } from "@/content/navigation";
 import { ButtonLink, cx } from "./ui";
-
-const nav = [
-  { href: "/", label: "Trang chủ" },
-  { href: "/giai-phap/", label: "Giải pháp" },
-  { href: "/du-an/", label: "Dự án" },
-  { href: "/ve-chung-toi/", label: "Về chúng tôi" },
-  { href: "/he-sinh-thai/", label: "Hệ Sinh Thái DIARY" },
-];
 
 // Landing page chiến dịch (/audit) dùng nav rút gọn, chỉ neo trong cùng
 // trang — không dẫn khách sang trang khác khiến traffic quảng cáo thoát funnel.
@@ -93,21 +86,17 @@ export default function SiteHeader() {
             scrolled ? "border-line bg-surface/85" : "border-line/70 bg-surface/60",
           )}
         >
-          {(isAudit ? auditNav : nav).map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              aria-current={!isAudit && isActive(item.href) ? "page" : undefined}
-              className={cx(
-                "cursor-pointer rounded-full px-4 py-2 text-sm font-medium transition-colors duration-300",
-                !isAudit && isActive(item.href)
-                  ? "bg-ink-2 text-fg"
-                  : "text-fg-muted hover:bg-ink-2/70 hover:text-fg",
-              )}
-            >
-              {item.label}
-            </Link>
-          ))}
+          {isAudit
+            ? auditNav.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="cursor-pointer rounded-full px-4 py-2 text-sm font-medium text-fg-muted transition-colors duration-300 hover:bg-ink-2/70 hover:text-fg"
+                >
+                  {item.label}
+                </Link>
+              ))
+            : mainNav.map((item) => <DesktopItem key={item.href} item={item} active={isActive(item.href)} />)}
         </nav>
 
         <div className="flex items-center gap-2.5">
@@ -149,22 +138,23 @@ export default function SiteHeader() {
         // z-40) — nếu không, menu mở ra vẫn thấy thanh CTA đè lên trên.
         className="fixed inset-0 z-[45] bg-ink/97 backdrop-blur-2xl lg:hidden"
       >
-        <nav aria-label="Điều hướng di động" className="flex h-full flex-col justify-center px-7">
-          {(isAudit ? auditNav : nav).map((item, i) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              onClick={() => setOpen(false)}
-              className={cx(
-                "flex cursor-pointer items-baseline gap-4 border-b border-line py-5 text-3xl font-bold tracking-tight transition-colors sm:text-4xl",
-                !isAudit && isActive(item.href) ? "text-brand" : "text-fg hover:text-brand",
-              )}
-              style={{ fontFamily: "var(--font-display)" }}
-            >
-              <span className="t-label text-fg-dim">{String(i + 1).padStart(2, "0")}</span>
-              {item.label}
-            </Link>
-          ))}
+        <nav aria-label="Điều hướng di động" className="flex h-full flex-col overflow-y-auto px-7 pb-10 pt-28">
+          {isAudit
+            ? auditNav.map((item, i) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setOpen(false)}
+                  className="flex cursor-pointer items-baseline gap-4 border-b border-line py-5 text-3xl font-bold tracking-tight text-fg transition-colors hover:text-brand"
+                  style={{ fontFamily: "var(--font-display)" }}
+                >
+                  <span className="t-label text-fg-dim">{String(i + 1).padStart(2, "0")}</span>
+                  {item.label}
+                </Link>
+              ))
+            : mainNav.map((item, i) => (
+                <MobileItem key={item.href} item={item} index={i} active={isActive(item.href)} onNavigate={() => setOpen(false)} />
+              ))}
 
           <div className="mt-10 flex flex-col gap-3">
             <ButtonLink
@@ -185,5 +175,110 @@ export default function SiteHeader() {
         </nav>
       </div>
     </header>
+  );
+}
+
+/* --------------------------------------------------------------------------
+   Mega menu desktop: mở khi rê chuột hoặc khi focus bằng bàn phím
+   (focus-within), bấm lần nữa để đóng trên màn hình cảm ứng.
+   -------------------------------------------------------------------------- */
+function DesktopItem({ item, active }: { item: NavItem; active: boolean }) {
+  const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+  useEffect(() => setOpen(false), [pathname]);
+
+  const base = cx(
+    "flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-medium transition-colors duration-300 xl:px-4",
+    active ? "bg-ink-2 text-fg" : "text-fg-muted hover:bg-ink-2/70 hover:text-fg",
+  );
+  const dot = item.highlight ? <span className="size-1.5 rounded-full bg-brand" aria-hidden /> : null;
+
+  if (!item.children) {
+    return (
+      <Link href={item.href} aria-current={active ? "page" : undefined} className={base}>
+        {dot}
+        {item.label}
+      </Link>
+    );
+  }
+
+  return (
+    <div
+      className="group relative"
+      onMouseEnter={() => setOpen(true)}
+      onMouseLeave={() => setOpen(false)}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setOpen(false);
+      }}
+    >
+      <button type="button" aria-expanded={open} onClick={() => setOpen((v) => !v)} onFocus={() => setOpen(true)} className={base}>
+        {dot}
+        {item.label}
+        <ChevronDown size={14} aria-hidden className={cx("transition-transform", open && "rotate-180")} />
+      </button>
+      <div className={cx("absolute left-1/2 top-full z-50 w-[420px] -translate-x-1/2 pt-3", open ? "block" : "hidden")}>
+        <div className="rounded-block border border-line bg-ink-2/97 p-3 shadow-[0_30px_70px_-30px_rgba(0,0,0,0.85)] backdrop-blur-xl">
+          {item.children.map((c) => (
+            <Link key={c.href} href={c.href} className="block rounded-2xl px-4 py-3 transition-colors hover:bg-surface">
+              <span className="block text-sm font-semibold text-fg">{c.label}</span>
+              {c.desc && <span className="mt-0.5 block text-xs text-fg-dim">{c.desc}</span>}
+            </Link>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function MobileItem({
+  item,
+  index,
+  active,
+  onNavigate,
+}: {
+  item: NavItem;
+  index: number;
+  active: boolean;
+  onNavigate: () => void;
+}) {
+  const [expanded, setExpanded] = useState(false);
+  const label = (
+    <>
+      <span className="t-label text-fg-dim">{String(index + 1).padStart(2, "0")}</span>
+      {item.label}
+      {item.highlight && <span className="size-2 self-center rounded-full bg-brand" aria-hidden />}
+    </>
+  );
+  const cls = cx(
+    "flex w-full cursor-pointer items-baseline gap-4 py-4 text-left text-[1.7rem] font-bold tracking-tight transition-colors sm:text-4xl",
+    active ? "text-brand" : "text-fg hover:text-brand",
+  );
+  if (!item.children) {
+    return (
+      <div className="border-b border-line">
+        <Link href={item.href} onClick={onNavigate} className={cls} style={{ fontFamily: "var(--font-display)" }}>
+          {label}
+        </Link>
+      </div>
+    );
+  }
+  return (
+    <div className="border-b border-line">
+      <button type="button" aria-expanded={expanded} onClick={() => setExpanded((v) => !v)} className={cls} style={{ fontFamily: "var(--font-display)" }}>
+        {label}
+        <ChevronDown size={20} aria-hidden className={cx("ml-auto self-center transition-transform", expanded && "rotate-180")} />
+      </button>
+      {expanded && (
+        <ul className="flex flex-col gap-1 pb-4 pl-9">
+          {item.children.map((c) => (
+            <li key={c.href}>
+              <Link href={c.href} onClick={onNavigate} className="block py-2 text-[15px] text-fg-muted hover:text-brand">
+                {c.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
   );
 }

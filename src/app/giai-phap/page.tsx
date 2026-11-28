@@ -10,6 +10,7 @@ import {
 } from "@/lib/services";
 import { ButtonLink, Container, SectionHead, SectionLabel } from "@/components/ui";
 import { CtaBlock, PageHero, ServiceCard } from "@/components/blocks";
+import { HomePricing } from "@/components/v2/home-sections";
 
 export const metadata: Metadata = {
   title: "Giải pháp truyền thông cho doanh nghiệp",
@@ -18,44 +19,6 @@ export const metadata: Metadata = {
   alternates: { canonical: "/giai-phap/" },
 };
 
-const packages = [
-  {
-    name: "Khởi động",
-    tag: "Dành cho doanh nghiệp mới định vị",
-    body: "Dựng nền móng truyền thông: định vị thông điệp, bộ nhận diện nội dung và một hạ tầng số tối thiểu để bắt đầu chạy.",
-    items: [
-      "Định vị & kiến trúc thông điệp",
-      "Website chuẩn chuyển đổi",
-      "Gói nội dung khởi động 10 video ngắn",
-      "Thiết lập kênh & đo lường cơ bản",
-    ],
-  },
-  {
-    name: "Tăng trưởng",
-    tag: "Phổ biến nhất",
-    highlight: true,
-    body: "Vận hành truyền thông đều tay hằng tháng: sản xuất nội dung theo lịch, chạy quảng cáo có tối ưu và báo cáo hiệu quả hằng tuần.",
-    items: [
-      "Toàn bộ hạng mục gói Khởi động",
-      "Kế hoạch truyền thông theo quý",
-      "20 – 30 nội dung mỗi tháng",
-      "Vận hành quảng cáo đa nền tảng",
-      "Báo cáo hiệu quả hằng tuần",
-    ],
-  },
-  {
-    name: "Đối tác toàn diện",
-    tag: "Dành cho chuỗi & tập đoàn",
-    body: "Diary Media đóng vai trò phòng marketing thuê ngoài: chiến lược, sản xuất, quảng cáo, chuyển đổi số và ứng dụng AI trong cùng một đầu mối.",
-    items: [
-      "Toàn bộ hạng mục gói Tăng trưởng",
-      "Chiến lược kinh doanh & phễu bán hàng",
-      "Chuyển đổi số và thiết lập CRM",
-      "Triển khai AI cho vận hành nội bộ",
-      "TVC, phim doanh nghiệp và sự kiện lớn",
-    ],
-  },
-];
 
 export default function SolutionsPage() {
   return (
@@ -130,106 +93,9 @@ export default function SolutionsPage() {
         </Container>
       </section>
 
-      {/* ================= GÓI DỊCH VỤ ================= */}
+      {/* ================= GÓI DỊCH VỤ — dẫn sang hai bảng giá chính thức ================= */}
       <section id="goi-dich-vu" className="scroll-mt-28">
-        <Container className="mt-24 sm:mt-32">
-          <SectionHead
-            label="Cách hợp tác"
-            title={
-              <>
-                Ba mức độ đồng hành
-                <br />
-                theo giai đoạn doanh nghiệp
-              </>
-            }
-            lead="Mỗi gói là một điểm khởi đầu, không phải khuôn cứng. Sau buổi trao đổi đầu tiên, chúng tôi sẽ điều chỉnh hạng mục cho khớp với ngân sách và mục tiêu thật của bạn."
-            group="pkg"
-          />
-
-          <div className="mt-14 grid gap-5 lg:grid-cols-3">
-            {packages.map((p) => (
-              <div
-                key={p.name}
-                data-reveal
-                data-reveal-group="pkg-cards"
-                className={
-                  p.highlight
-                    ? "grain relative isolate flex flex-col overflow-hidden rounded-block grad-copper p-8 sm:p-9"
-                    : "flex flex-col rounded-block border border-line bg-ink-2/55 backdrop-blur-sm p-8 transition-colors duration-500 hover:border-brand/40 sm:p-9"
-                }
-              >
-                <div className="relative z-10 flex items-center justify-between gap-3">
-                  <h3 className="t-h3" style={{ color: p.highlight ? "#fff" : undefined }}>
-                    {p.name}
-                  </h3>
-                  <span
-                    className={
-                      p.highlight
-                        ? "t-label rounded-full bg-white/18 px-3 py-1.5 text-white"
-                        : "t-label rounded-full border border-line px-3 py-1.5 text-fg-dim"
-                    }
-                  >
-                    {p.tag}
-                  </span>
-                </div>
-
-                <p
-                  className={
-                    p.highlight
-                      ? "relative z-10 mt-5 text-[15px] leading-relaxed text-white/85"
-                      : "relative z-10 mt-5 text-[15px] leading-relaxed text-fg-muted"
-                  }
-                >
-                  {p.body}
-                </p>
-
-                <ul
-                  className={
-                    p.highlight
-                      ? "relative z-10 mt-7 flex flex-1 flex-col gap-3 border-t border-white/25 pt-7"
-                      : "relative z-10 mt-7 flex flex-1 flex-col gap-3 border-t border-line pt-7"
-                  }
-                >
-                  {p.items.map((item) => (
-                    <li
-                      key={item}
-                      className={
-                        p.highlight
-                          ? "flex items-start gap-2.5 text-[15px] text-white"
-                          : "flex items-start gap-2.5 text-[15px] text-fg-muted"
-                      }
-                    >
-                      <Check
-                        size={17}
-                        strokeWidth={2.6}
-                        aria-hidden
-                        className={p.highlight ? "mt-1 shrink-0 text-white" : "mt-1 shrink-0 text-brand"}
-                      />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-
-                <div className="relative z-10 mt-9">
-                  <ButtonLink href="/lien-he/" variant={p.highlight ? "primary" : "solid"}>
-                    Nhận báo giá
-                  </ButtonLink>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <p className="mt-8 text-sm text-fg-dim" data-reveal>
-            Chưa rõ nên bắt đầu ở đâu? Gọi{" "}
-            <a
-              href={`tel:${site.contact.phoneIntl}`}
-              className="cursor-pointer font-semibold text-brand underline-offset-4 hover:underline"
-            >
-              {site.contact.phoneDisplay}
-            </a>{" "}
-            — chúng tôi tư vấn hướng đi trước, bàn chuyện hợp tác sau.
-          </p>
-        </Container>
+        <HomePricing />
       </section>
 
       {/* ================= QUY TRÌNH ================= */}

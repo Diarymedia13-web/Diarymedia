@@ -65,7 +65,7 @@ export const dimoConfig = {
     {
       id: "expert",
       label: "Kết nối chuyên gia Diary Media",
-      href: "/lien-he/#form-lien-he",
+      href: "/lien-he/#form-tu-van",
     },
   ] satisfies DimoService[],
 

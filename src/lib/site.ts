@@ -10,7 +10,7 @@ export const site = {
   tagline: "Kiến tạo nội dung, kết nối thành công",
   description:
     "Diary Media là đối tác giải pháp truyền thông toàn diện cho doanh nghiệp: chiến lược truyền thông, chiến lược kinh doanh, thúc đẩy chuyển đổi số, thiết kế website, quảng cáo đa nền tảng, sản xuất hình ảnh và ứng dụng trí tuệ nhân tạo.",
-  url: "https://diaryagencygiaiphaptruyenthong.com",
+  url: "https://diarymedia.online",
   locale: "vi_VN",
 
   contact: {
