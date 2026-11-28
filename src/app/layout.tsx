@@ -9,6 +9,7 @@ import DimoAssistant from "@/components/dimo/dimo-assistant";
 import MotionProvider from "@/components/motion-provider";
 import AmbientBackground from "@/components/ambient-background";
 import ClickTracker from "@/components/v2/click-tracker";
+import SiteAnalytics from "@/components/v2/site-analytics";
 import "./globals.css";
 
 /* Cả ba font đều nạp subset `vietnamese` để dấu tiếng Việt hiển thị đúng,
@@ -139,6 +140,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <ChatWidget />
         <DimoAssistant />
         <ClickTracker />
+        <SiteAnalytics />
       </body>
     </html>
   );

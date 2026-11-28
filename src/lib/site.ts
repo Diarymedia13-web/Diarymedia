@@ -13,6 +13,11 @@ export const site = {
   url: "https://diarymedia.online",
   locale: "vi_VN",
 
+  /** Google Analytics qua Google Tag Manager — toàn site (sếp cung cấp 28/11/2026). */
+  analytics: {
+    gtmId: "GTM-5BCWMM4F",
+  },
+
   contact: {
     phone: "0948801108",
     phoneDisplay: "0948 801 108",

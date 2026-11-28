@@ -1,4 +1,5 @@
 import Script from "next/script";
+import { site } from "@/lib/site";
 
 /**
  * Nạp GA4 / Google Tag Manager / Meta Pixel cho riêng landing page /audit —
@@ -10,7 +11,8 @@ import Script from "next/script";
  */
 
 const GA_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID ?? "";
-const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID ?? "";
+// Mã GTM toàn site đã nạp ở layout gốc (SiteAnalytics) — không nạp lại lần hai.
+const GTM_ID = (process.env.NEXT_PUBLIC_GTM_ID ?? "") === site.analytics.gtmId ? "" : (process.env.NEXT_PUBLIC_GTM_ID ?? "");
 const META_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID ?? "";
 
 export default function AuditAnalytics() {
