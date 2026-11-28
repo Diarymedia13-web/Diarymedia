@@ -22,6 +22,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/he-sinh-thai/", priority: 0.8 },
     { path: "/du-an/hop-tac-htx-que-huong-xanh/", priority: 0.4 },
     { path: "/chinh-sach-bao-mat/", priority: 0.3 },
+    { path: "/xoa-du-lieu/", priority: 0.2 },
   ];
 
   return routes.map(({ path, priority }) => ({
