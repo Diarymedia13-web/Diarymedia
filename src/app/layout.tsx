@@ -119,7 +119,9 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="vi" className={`${beVietnam.variable} ${inter.variable} ${jetbrains.variable}`}>
+    // suppressHydrationWarning: trang /van-hanh-truyen-thong/ gắn lớp `az-js` lên <html>
+    // bằng script nội tuyến trước khi React chạy (ẩn sớm hiệu ứng mở màn).
+    <html lang="vi" className={`${beVietnam.variable} ${inter.variable} ${jetbrains.variable}`} suppressHydrationWarning>
       <body>
         <script
           type="application/ld+json"

@@ -11,6 +11,7 @@ import {
   HomeDiaryOne,
   HomeDoMi,
   HomeEcosystem,
+  HomeFullService,
   HomeLead,
   HomeMarketing,
   HomePillars,
@@ -104,6 +105,7 @@ export default function HomePage() {
 
       {/* ================= 02–08 · ĐỊNH VỊ MỚI (11/2026) ================= */}
       <HomePillars />
+      <HomeFullService />
       <HomeMarketing />
       <HomeDoMi />
       <HomeAiAgent />

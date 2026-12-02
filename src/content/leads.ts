@@ -4,11 +4,14 @@
  */
 
 export const leadCategories: readonly { id: string; label: string }[] = [
+  { id: "van-hanh-a-z", label: "Vận hành truyền thông A–Z" },
   { id: "marketing-thue-ngoai", label: "Phòng Marketing thuê ngoài" },
   { id: "ai-agent", label: "AI Agent" },
   { id: "do-mi", label: "ĐỖ MI" },
   { id: "website", label: "Website" },
+  { id: "thiet-ke-bao-bi", label: "Thiết kế bao bì" },
   { id: "san-xuat-media", label: "Sản xuất Media" },
+  { id: "truyen-thong-fanpage", label: "Truyền thông Fanpage" },
   { id: "chuyen-doi-so", label: "Chuyển đổi số" },
   { id: "thuong-mai-dien-tu", label: "Thương mại điện tử" },
   { id: "giai-phap-tong-the", label: "Giải pháp tổng thể" },

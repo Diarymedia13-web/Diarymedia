@@ -883,3 +883,588 @@ body {
     animation: none;
   }
 }
+
+/* ============================================================================
+   VẬN HÀNH TRUYỀN THÔNG A–Z — trang /van-hanh-truyen-thong/
+   Hiệu ứng lấy cảm hứng từ bố cục "nhiều lớp chiều sâu" (sếp gửi tham khảo
+   02/12/2026), chuyển sang tông nâu cà phê – đồng của Diary Media:
+     - Hero nhiều lớp: vòng tròn kẻ chéo (ảnh bìa hồ sơ), chữ A–Z khổng lồ,
+       cổng vòm, ĐỖ MI, nhãn năng lực, đốm sáng — mỗi lớp trôi một tốc độ.
+     - Thẻ "triệu hồi" khung đồng cho 5 nhóm dịch vụ, cuộn ngang.
+   Chỉ animate transform/opacity. Tắt toàn bộ khi người dùng giảm chuyển động.
+   ========================================================================= */
+
+/* Ẩn sớm các phần tử có hiệu ứng mở màn — lớp `az-js` do script nội tuyến gắn
+   TRƯỚC khi trình duyệt vẽ, JS gỡ ra ngay khi hiệu ứng bắt đầu. Lưới an toàn:
+   nếu JS không chạy, sau 2.5 giây tự hiện lại. */
+.az-js .az-enter,
+.az-js .az-title,
+.az-js .az-pop {
+  opacity: 0;
+  animation: az-failsafe 0.4s ease 2.5s forwards;
+}
+@keyframes az-failsafe {
+  to {
+    opacity: 1;
+  }
+}
+
+.az-serif {
+  font-family: var(--font-serif-az), Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+/* ---------------------------------------------------------------- HERO */
+.az-hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 55% at 78% 38%, rgba(243, 154, 98, 0.22), transparent 70%),
+    radial-gradient(50% 60% at 10% 0%, rgba(154, 74, 38, 0.28), transparent 70%);
+}
+
+.az-stage {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  aspect-ratio: 1 / 1.06;
+  margin-inline: auto;
+  perspective: 1200px;
+}
+.az-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.az-layer > * {
+  position: absolute;
+  inset: 0;
+}
+
+/* Vòng tròn kẻ chéo — trích từ ảnh bìa hồ sơ giải pháp */
+.az-orb {
+  position: absolute;
+  width: 74%;
+  aspect-ratio: 1;
+  right: -6%;
+  top: -3%;
+  border-radius: 50%;
+  background:
+    repeating-linear-gradient(125deg, transparent 0 26px, rgba(255, 205, 160, 0.13) 26px 27px),
+    radial-gradient(circle at 32% 30%, #6f3524 0%, #46200f 55%, #2a120a 100%);
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 62%, transparent 72%);
+  mask-image: radial-gradient(circle at 50% 50%, #000 62%, transparent 72%);
+  opacity: 0.85;
+}
+
+/* Chữ A–Z khổng lồ nằm SAU ĐỖ MI — tạo cảm giác chiều sâu như tiêu đề kẹp giữa các lớp */
+.az-giant {
+  position: absolute;
+  left: 50%;
+  top: 1%;
+  transform: translateX(-50%);
+  font-family: var(--font-serif-az), Georgia, serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(6.5rem, 21vw, 15.5rem);
+  line-height: 0.82;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+  background: linear-gradient(180deg, rgba(255, 214, 170, 0.95) 0%, rgba(243, 154, 98, 0.55) 45%, rgba(243, 154, 98, 0) 82%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 205, 160, 0.22);
+}
+
+/* Cổng vòm khung đồng — viền kép như khung thẻ chạm khắc */
+.az-arch {
+  position: absolute;
+  left: 50%;
+  bottom: 7%;
+  width: 78%;
+  height: 70%;
+  transform: translateX(-50%);
+  border-radius: 999px 999px 26px 26px;
+  overflow: hidden;
+  background:
+    radial-gradient(110% 70% at 50% 0%, rgba(243, 154, 98, 0.42), transparent 62%),
+    linear-gradient(180deg, #5c2619 0%, #35150e 52%, #1b0a07 100%);
+  box-shadow:
+    0 0 0 1px rgba(255, 205, 160, 0.42),
+    0 0 0 9px rgba(22, 11, 8, 0.6),
+    0 0 0 10px rgba(255, 205, 160, 0.2),
+    0 60px 90px -40px rgba(0, 0, 0, 0.85),
+    0 0 140px -20px rgba(243, 154, 98, 0.4);
+}
+.az-arch::before {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border-radius: inherit;
+  border: 1px solid rgba(255, 205, 160, 0.22);
+}
+.az-arch::after {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  background: conic-gradient(from 0deg, transparent 0 68%, rgba(255, 220, 180, 0.2) 78%, transparent 88%);
+  animation: az-spin 14s linear infinite;
+}
+@keyframes az-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Viên đá đỉnh vòm */
+.az-gem {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  transform: rotate(45deg);
+  background: linear-gradient(135deg, #ffe0bd, #f39a62 55%, #9a4a26);
+  box-shadow: 0 0 18px 3px rgba(243, 154, 98, 0.6);
+  border: 1px solid rgba(255, 236, 214, 0.7);
+}
+
+/* Vũng sáng dưới chân cổng */
+.az-floor {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: 0;
+  height: 20%;
+  background: radial-gradient(50% 50% at 50% 55%, rgba(243, 154, 98, 0.42), transparent 72%);
+  filter: blur(8px);
+}
+
+.az-domi-img {
+  position: absolute;
+  left: 50%;
+  bottom: 7%;
+  width: 88%;
+  height: auto;
+  transform: translateX(-50%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent 99%);
+  mask-image: linear-gradient(to bottom, #000 80%, transparent 99%);
+  filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.45));
+  user-select: none;
+}
+
+/* Nhãn năng lực nổi quanh cổng */
+/* Không đặt `position` ở đây: CSS tự viết (ngoài layer) thắng tiện ích Tailwind,
+   vị trí do lớp bọc quyết định. */
+.az-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.85rem 0.5rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 205, 160, 0.28);
+  background: rgba(31, 17, 12, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 14px 30px -12px rgba(0, 0, 0, 0.7);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-fg);
+  white-space: nowrap;
+  animation: az-bob 6.5s ease-in-out infinite;
+}
+.az-chip-no {
+  display: grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 999px;
+  background: var(--color-brand);
+  color: var(--color-brand-ink);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+}
+@media (max-width: 639px) {
+  .az-chip {
+    gap: 0.4rem;
+    padding: 0.32rem 0.6rem 0.32rem 0.35rem;
+    font-size: 0.68rem;
+  }
+  .az-chip-no {
+    width: 1.3rem;
+    height: 1.3rem;
+    font-size: 0.56rem;
+  }
+}
+@keyframes az-bob {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -8px;
+  }
+}
+
+/* Bong bóng lời ĐỖ MI */
+.az-speech {
+  border-radius: 1.25rem 1.25rem 1.25rem 0.35rem;
+  border: 1px solid rgba(255, 205, 160, 0.28);
+  background: linear-gradient(160deg, rgba(51, 32, 26, 0.92), rgba(31, 17, 12, 0.92));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 24px 50px -24px rgba(0, 0, 0, 0.85);
+}
+
+/* Đốm sáng như đom đóm */
+.az-mote {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--s);
+  height: var(--s);
+  border-radius: 999px;
+  background: radial-gradient(circle, #fff0dc 0%, #f6b27f 40%, rgba(243, 154, 98, 0) 72%);
+  box-shadow: 0 0 10px 2px rgba(243, 154, 98, 0.55);
+  opacity: 0;
+  animation: az-firefly var(--d) ease-in-out var(--delay) infinite;
+  will-change: transform, opacity;
+}
+@keyframes az-firefly {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.6);
+  }
+  25% {
+    opacity: 0.95;
+  }
+  55% {
+    transform: translate3d(var(--dx), var(--dy), 0) scale(1);
+  }
+  80% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(calc(var(--dx) * 1.5), calc(var(--dy) * 1.9), 0) scale(0.5);
+  }
+}
+@media (max-width: 767px) {
+  .az-mote:nth-child(3n) {
+    display: none;
+  }
+}
+
+/* ----------------------------------------------------------- Dải chữ chạy */
+.az-band {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.4rem, 6.5vw, 5.5rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 205, 160, 0.32);
+}
+.az-band .az-band-fill {
+  color: var(--color-brand);
+  -webkit-text-stroke: 0;
+}
+
+/* ------------------------------------------------------- Tuyên ngôn */
+.az-word {
+  display: inline;
+}
+
+/* ------------------------------------------------- Thẻ đèn rọi theo chuột */
+.az-spot {
+  position: relative;
+  isolation: isolate;
+}
+.az-spot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, -30%), rgba(243, 154, 98, 0.16), transparent 45%);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+  z-index: -1;
+}
+.az-spot:hover::after {
+  opacity: 1;
+}
+
+/* Viền sáng chạy vòng quanh gói được làm nổi bật */
+@property --az-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+.az-glow-border {
+  position: relative;
+}
+.az-glow-border::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--az-angle),
+    rgba(243, 154, 98, 0.12) 0deg,
+    rgba(255, 205, 160, 0.95) 60deg,
+    rgba(243, 154, 98, 0.6) 110deg,
+    rgba(243, 154, 98, 0.12) 170deg,
+    rgba(243, 154, 98, 0.12) 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: az-angle 5s linear infinite;
+  pointer-events: none;
+}
+@keyframes az-angle {
+  to {
+    --az-angle: 360deg;
+  }
+}
+
+/* ------------------------------------------- Thẻ "triệu hồi" 5 nhóm dịch vụ */
+.az-reel {
+  --card-w: clamp(272px, 78vw, 340px);
+  --gap: 20px;
+  position: relative;
+}
+@media (min-width: 1024px) {
+  .az-reel {
+    /* thẻ không cao quá khung nhìn (màn laptop thấp) */
+    --card-w: min(clamp(280px, 24vw, 360px), calc((100vh - 330px) / 1.42));
+    --gap: 40px;
+  }
+  .az-reel.is-pinned .az-reel-track {
+    padding-block: 1.75rem;
+  }
+}
+.az-reel-track {
+  display: flex;
+  gap: var(--gap);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 2.5rem calc((100vw - var(--card-w)) / 2);
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.az-reel-track::-webkit-scrollbar {
+  display: none;
+}
+/* Chế độ cuộn ngang theo cuộn dọc (desktop, có JS) */
+.az-reel.is-pinned {
+  height: calc(100vh + 6 * (var(--card-w) + var(--gap)));
+}
+.az-reel.is-pinned .az-reel-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: 118px;
+}
+.az-reel.is-pinned .az-reel-track {
+  overflow: visible;
+  scroll-snap-type: none;
+  width: max-content;
+}
+
+.az-card {
+  flex: 0 0 var(--card-w);
+  scroll-snap-align: center;
+  transform-style: preserve-3d;
+  transition: opacity 0.4s ease, scale 0.4s ease;
+}
+.az-reel:not(.is-pinned) .az-card:not([data-active="true"]) {
+  opacity: 0.55;
+  scale: 0.94;
+}
+.az-card-frame {
+  position: relative;
+  border-radius: 28px;
+  padding: 9px;
+  background: linear-gradient(155deg, #ffdcb4 0%, #c0743f 22%, #5a2a1b 48%, #e0a273 74%, #7d3a22 100%);
+  box-shadow:
+    0 40px 80px -40px rgba(0, 0, 0, 0.95),
+    0 0 70px -24px rgba(243, 154, 98, 0.45);
+}
+.az-card-inner {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #1f0f0b;
+}
+.az-card-inner::before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  z-index: 3;
+  border-radius: 13px;
+  border: 1px solid rgba(255, 214, 170, 0.32);
+  pointer-events: none;
+}
+.az-card-gem {
+  position: absolute;
+  z-index: 4;
+  width: 11px;
+  height: 11px;
+  transform: rotate(45deg);
+  background: linear-gradient(135deg, #ffe4c4, #e08a4e);
+  box-shadow: 0 0 10px rgba(243, 154, 98, 0.8);
+}
+.az-card-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(180deg, rgba(22, 11, 8, 0) 34%, rgba(22, 11, 8, 0.78) 62%, #160b08 100%);
+  pointer-events: none;
+}
+
+/* ------------------------------------------------- Bảng giá dạng tab */
+.az-tabs {
+  display: flex;
+  gap: 0.35rem;
+  overflow-x: auto;
+  padding: 0.35rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-line);
+  background: rgba(31, 17, 12, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  scrollbar-width: none;
+}
+.az-tabs::-webkit-scrollbar {
+  display: none;
+}
+.az-tab {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 44px;
+  border-radius: 999px;
+  padding: 0.55rem 1.05rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-fg-muted);
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease;
+  scroll-margin-top: 9.5rem;
+}
+.az-tab:hover {
+  color: var(--color-fg);
+  background: rgba(70, 41, 30, 0.6);
+}
+.az-tab[aria-selected="true"] {
+  background: var(--color-brand);
+  color: var(--color-brand-ink);
+}
+.az-panel-in {
+  animation: az-panel-in 0.55s var(--ease-out-expo) both;
+}
+@keyframes az-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ------------------------------------------------- Lộ trình xếp chồng */
+.az-stack-card {
+  position: sticky;
+  top: calc(92px + var(--i, 0) * 18px);
+}
+@media (min-width: 1024px) {
+  /* chừa chỗ cho thanh đầu trang + mục lục dính */
+  .az-stack-card {
+    top: calc(138px + var(--i, 0) * 22px);
+  }
+}
+.az-week {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+}
+.az-week[data-on="true"] {
+  background: #fff;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.6);
+}
+
+/* ------------------------------------------------- ĐỖ MI hỏi đáp */
+.az-msg-in {
+  animation: az-msg-in 0.45s var(--ease-out-expo) both;
+}
+@keyframes az-msg-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.az-typing span {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-inline: 2px;
+  border-radius: 999px;
+  background: var(--color-brand-light);
+  animation: az-typing 1s ease-in-out infinite;
+}
+.az-typing span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.az-typing span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+@keyframes az-typing {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .az-mote,
+  .az-arch::after,
+  .az-glow-border::before,
+  .az-chip,
+  .az-typing span {
+    animation: none !important;
+  }
+  .az-mote {
+    opacity: 0.6;
+  }
+  .az-js .az-enter,
+  .az-js .az-title,
+  .az-js .az-pop {
+    opacity: 1;
+  }
+}

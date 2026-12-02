@@ -302,7 +302,7 @@ export function PricingCards({ packages, category }: { packages: readonly Pricin
             <div className="mt-6">
               <PriceTag pkg={pkg} />
             </div>
-            <p className="mt-5 text-[15px] leading-relaxed text-fg-muted">{pkg.audience}</p>
+            {pkg.audience && <p className="mt-5 text-[15px] leading-relaxed text-fg-muted">{pkg.audience}</p>}
             <div className="mt-6 flex-1 border-t border-line pt-6">
               {features.length > 0 ? (
                 <ul className="flex flex-col gap-2.5">

@@ -1,7 +1,10 @@
 /**
- * BẢNG GIÁ — NGUỒN DỮ LIỆU DUY NHẤT cho hai dòng sản phẩm:
+ * BẢNG GIÁ — NGUỒN DỮ LIỆU DUY NHẤT cho các dòng sản phẩm:
  *   01. Phòng Marketing thuê ngoài   (`marketingPackages`)
  *   02. AI Agent cho doanh nghiệp    (`aiAgentPackages`)
+ *   03. Vận hành truyền thông A–Z — 5 nhóm dịch vụ của hồ sơ giải pháp Diary Media
+ *       (`azPackages`, `packagingPackages`, `productionPackages`, `socialPackages`,
+ *       `digitalPackages`; nội dung đi kèm ở `full-service.ts`)
  *
  * Mọi trang (landing, trang bảng giá, trang chủ, form tư vấn) đọc từ file này.
  * Đổi giá / quyền lợi → chỉ sửa ở đây. Xem cơ chế "draft" ở `status.ts`.
@@ -9,12 +12,22 @@
  * NGUỒN (sếp cung cấp 28/11/2026, đã xác nhận):
  *   - DIARY_MEDIA_PHONG_MARKETING_THUE_NGOAI_BAO_GIA_2026.pdf (26/11/2026)
  *   - DIARY_MEDIA_AI_AGENT_BAO_GIA_SME_PREMIUM_2026.pdf
+ * NGUỒN (sếp gửi 02/12/2026, yêu cầu đưa lên web):
+ *   - DIARY_MEDIA_BAO_GIA_TONG_HOP_2026_V2.pdf (khung báo giá 21.10.2026)
  * Chép đúng câu chữ tài liệu; không thêm quyền lợi ngoài tài liệu.
  */
 
 import type { ContentStatus } from "./status";
 
-export type ProductLine = "marketing" | "ai-agent";
+export type ProductLine =
+  | "marketing"
+  | "ai-agent"
+  /* Vận hành truyền thông A–Z — 5 nhóm dịch vụ (hồ sơ giải pháp Diary Media) */
+  | "az"
+  | "packaging"
+  | "production"
+  | "social"
+  | "digital";
 
 export interface PackageFeature {
   readonly text: string;
@@ -37,8 +50,8 @@ export interface PricingPackage {
   /** Đơn vị hiển thị sau giá. */
   readonly unit: string;
   readonly prefix?: string;
-  /** Phù hợp với ai. */
-  readonly audience: string;
+  /** Phù hợp với ai. Bỏ trống khi báo giá gốc không ghi — không tự viết thêm. */
+  readonly audience?: string;
   readonly features: readonly PackageFeature[];
   /** Lưu ý phạm vi riêng của gói (nếu báo giá có). */
   readonly scopeNote?: string;
@@ -241,6 +254,329 @@ export const aiDeployProcess: readonly { title: string; body: string }[] = [
   { title: "Bàn giao", body: "Hướng dẫn sử dụng, nghiệm thu, đề xuất tiếp theo." },
 ];
 
+/* ------------------------------------------- Vận hành truyền thông A–Z (5 nhóm) */
+
+/*
+ * Hồ sơ giải pháp & chính sách dịch vụ Diary Media (DIARY_MEDIA_BAO_GIA_TONG_HOP_2026_V2.pdf).
+ * Giá là phí dịch vụ, VNĐ, chưa gồm VAT, ngân sách quảng cáo và chi phí bên thứ ba.
+ * Gói 02 của mỗi nhóm là gói được tài liệu làm nổi bật (khung viền đậm) — chỉ
+ * làm nổi bật, KHÔNG gắn nhãn "phổ biến/đề xuất" vì tài liệu không ghi.
+ */
+
+/** Nhóm 01 — Vận hành A–Z: phí dịch vụ trọn dự án 90 ngày. */
+export const azPackages: readonly PricingPackage[] = [
+  {
+    id: "az-foundation",
+    line: "az",
+    no: "01",
+    code: "FOUNDATION",
+    name: "Foundation",
+    tagline: "Dựng nền tảng kinh doanh số",
+    price: 100_000_000,
+    priceStatus: "confirmed",
+    unit: "/ 90 ngày",
+    features: [
+      c("Chiến lược thương hiệu 90 ngày"),
+      c("12 nội dung gốc / tháng"),
+      c("06 video ngắn / dự án"),
+      c("01 ngày quay chụp"),
+      c("01 landing page + CRM cơ bản"),
+    ],
+    cta: "Tư vấn gói Foundation",
+  },
+  {
+    id: "az-growth",
+    line: "az",
+    no: "02",
+    code: "GROWTH",
+    name: "Growth",
+    tagline: "Tăng tốc nội dung và chuyển đổi",
+    price: 150_000_000,
+    priceStatus: "confirmed",
+    unit: "/ 90 ngày",
+    features: [
+      c("16 nội dung gốc / tháng"),
+      c("12 video ngắn / dự án"),
+      c("02 ngày quay chụp"),
+      c("02 kênh chính + sàn cơ bản"),
+      c("CRM, dashboard, A/B content"),
+    ],
+    cta: "Tư vấn gói Growth",
+    featured: true,
+  },
+  {
+    id: "az-scale",
+    line: "az",
+    no: "03",
+    code: "SCALE",
+    name: "Scale",
+    tagline: "Xây hệ truyền thông đồng bộ",
+    price: 250_000_000,
+    priceStatus: "confirmed",
+    unit: "/ 90 ngày",
+    features: [
+      c("24 nội dung gốc / tháng"),
+      c("20 video ngắn + 01 brand film"),
+      c("04 ngày quay chụp"),
+      c("03 kênh chính + TMĐT"),
+      c("CRM + 03 luồng tự động hóa"),
+    ],
+    cta: "Tư vấn gói Scale",
+  },
+];
+
+/** Nhóm 02 — Thiết kế bao bì: theo dự án, một lần. */
+export const packagingPackages: readonly PricingPackage[] = [
+  {
+    id: "pack-standard",
+    line: "packaging",
+    no: "01",
+    code: "STANDARD",
+    name: "Standard",
+    tagline: "Làm mới một mẫu chủ lực",
+    price: 8_000_000,
+    priceStatus: "confirmed",
+    unit: "/ dự án",
+    features: [
+      c("01 định hướng trên brief có sẵn"),
+      c("01 SKU / 01 quy cách hộp"),
+      c("Thiết kế đủ các mặt theo khuôn"),
+      c("02 mockup trình bày"),
+      c("02 vòng chỉnh sửa"),
+    ],
+    cta: "Tư vấn gói Standard",
+  },
+  {
+    id: "pack-signature",
+    line: "packaging",
+    no: "02",
+    code: "SIGNATURE",
+    name: "Signature",
+    tagline: "Xây concept có chiều sâu",
+    price: 25_000_000,
+    priceStatus: "confirmed",
+    unit: "/ dự án",
+    features: [
+      c("02 hướng concept ban đầu"),
+      c("01 master + tối đa 03 SKU"),
+      c("04 mockup 3D trình khách"),
+      c("Hệ thống đồ họa đồng nhất"),
+      c("03 vòng chỉnh sửa"),
+    ],
+    cta: "Tư vấn gói Signature",
+    featured: true,
+  },
+  {
+    id: "pack-collection",
+    line: "packaging",
+    no: "03",
+    code: "COLLECTION",
+    name: "Collection",
+    tagline: "Bộ sưu tập bao bì sản phẩm",
+    price: 45_000_000,
+    priceStatus: "confirmed",
+    unit: "/ dự án",
+    features: [
+      c("Nghiên cứu hình ảnh thương hiệu"),
+      c("01 master + tối đa 06 SKU"),
+      c("Tối đa 02 định dạng hộp"),
+      c("Minh họa riêng + 06 mockup"),
+      c("Mini guideline + 04 vòng sửa"),
+    ],
+    cta: "Tư vấn gói Collection",
+  },
+];
+
+/** Nhóm 03 — Sản xuất hình ảnh: theo dự án, một lần. */
+export const productionPackages: readonly PricingPackage[] = [
+  {
+    id: "prod-content-start",
+    line: "production",
+    no: "01",
+    code: "CONTENT START",
+    name: "Content Start",
+    tagline: "Bộ hình ảnh khởi động",
+    price: 15_000_000,
+    priceStatus: "confirmed",
+    unit: "/ dự án",
+    features: [
+      c("01 buổi quay chụp / tối đa 8h"),
+      c("15 ảnh hoàn thiện"),
+      c("03 video 15–30 giây"),
+      c("Ý tưởng & shotlist cơ bản"),
+      c("01 bối cảnh / 01 địa điểm"),
+    ],
+    cta: "Tư vấn gói Content Start",
+  },
+  {
+    id: "prod-brand-story",
+    line: "production",
+    no: "02",
+    code: "BRAND STORY",
+    name: "Brand Story",
+    tagline: "Bộ nội dung truyền thông",
+    price: 55_000_000,
+    priceStatus: "confirmed",
+    unit: "/ dự án",
+    features: [
+      c("02 ngày quay chụp"),
+      c("40 ảnh hoàn thiện"),
+      c("08 video ngắn 15–45 giây"),
+      c("01 brand film 60–90 giây"),
+      c("Storyboard + hậu kỳ màu"),
+    ],
+    cta: "Tư vấn gói Brand Story",
+    featured: true,
+  },
+  {
+    id: "prod-cinematic",
+    line: "production",
+    no: "03",
+    code: "CINEMATIC",
+    name: "Cinematic",
+    tagline: "Phim thương hiệu quy mô",
+    price: 150_000_000,
+    priceStatus: "confirmed",
+    unit: "/ dự án",
+    features: [
+      c("03–04 ngày ghi hình"),
+      c("80 ảnh hoàn thiện"),
+      c("12 video ngắn / cutdown"),
+      c("01 phim tài liệu 3–5 phút"),
+      c("Phỏng vấn + kịch bản chuyên sâu"),
+    ],
+    cta: "Tư vấn gói Cinematic",
+  },
+];
+
+/** Nhóm 04 — Truyền thông Fanpage: theo tháng. */
+export const socialPackages: readonly PricingPackage[] = [
+  {
+    id: "social-channel-care",
+    line: "social",
+    no: "01",
+    code: "CHANNEL CARE",
+    name: "Channel Care",
+    tagline: "Nâng cấp và vận hành kênh",
+    price: 35_000_000,
+    priceStatus: "confirmed",
+    unit: "/ tháng",
+    features: [
+      c("Chiến lược nội dung hàng tháng"),
+      c("16 bài gốc + 16 key visual"),
+      c("04 reels từ footage hiện có"),
+      c("01 buổi mini shoot tối đa 4h"),
+      c("01 fanpage chính + 01 kênh tái đăng"),
+    ],
+    cta: "Tư vấn gói Channel Care",
+  },
+  {
+    id: "social-content-growth",
+    line: "social",
+    no: "02",
+    code: "CONTENT GROWTH",
+    name: "Content Growth",
+    tagline: "Hệ nội dung tăng trưởng",
+    price: 55_000_000,
+    priceStatus: "confirmed",
+    unit: "/ tháng",
+    features: [
+      c("24 bài gốc + 24 key visual"),
+      c("08 reels / tháng"),
+      c("01 ngày quay chụp / tháng"),
+      c("02 kênh chính, quản trị ads"),
+      c("Báo cáo tuần & A/B testing"),
+    ],
+    cta: "Tư vấn gói Content Growth",
+    featured: true,
+  },
+  {
+    id: "social-omnichannel",
+    line: "social",
+    no: "03",
+    code: "OMNICHANNEL",
+    name: "Omnichannel",
+    tagline: "Phòng nội dung thuê ngoài",
+    price: 85_000_000,
+    priceStatus: "confirmed",
+    unit: "/ tháng",
+    features: [
+      c("30 bài gốc + 30 key visual"),
+      c("12 reels / tháng"),
+      c("02 ngày quay chụp / tháng"),
+      c("Tối đa 03 kênh chính"),
+      c("Dashboard + phối hợp CRM lead"),
+    ],
+    cta: "Tư vấn gói Omnichannel",
+  },
+];
+
+/** Nhóm 05 — Chuyển đổi số: phí triển khai theo dự án (không phải license phần mềm). */
+export const digitalPackages: readonly PricingPackage[] = [
+  {
+    id: "digital-start",
+    line: "digital",
+    no: "01",
+    code: "DIGITAL START",
+    name: "Digital Start",
+    tagline: "Chuẩn hóa điểm chạm số",
+    price: 25_000_000,
+    priceStatus: "confirmed",
+    unit: "/ dự án",
+    features: [
+      c("01 audit hành trình khách hàng"),
+      c("01 landing page theo mẫu"),
+      c("GA4 / Pixel / form thu lead"),
+      c("CRM 01 pipeline / tối đa 03 người"),
+      c("01 tự động hóa đơn giản"),
+    ],
+    cta: "Tư vấn gói Digital Start",
+  },
+  {
+    id: "digital-connected",
+    line: "digital",
+    no: "02",
+    code: "CONNECTED",
+    name: "Connected",
+    tagline: "Liên kết dữ liệu và quy trình",
+    price: 65_000_000,
+    priceStatus: "confirmed",
+    unit: "/ dự án",
+    features: [
+      c("Website tối đa 05 trang"),
+      c("CRM tối đa 10 người"),
+      c("03 tích hợp được hỗ trợ"),
+      c("05 workflow tự động hóa"),
+      c("01 dashboard + 02 buổi đào tạo"),
+    ],
+    cta: "Tư vấn gói Connected",
+    featured: true,
+  },
+  {
+    id: "digital-ai-enabled",
+    line: "digital",
+    no: "03",
+    code: "AI ENABLED",
+    name: "AI Enabled",
+    tagline: "Tối ưu vận hành bằng AI",
+    price: 135_000_000,
+    priceStatus: "confirmed",
+    unit: "/ dự án",
+    features: [
+      c("Website tối đa 08 trang"),
+      c("CRM tối đa 20 người"),
+      c("06 kết nối hệ thống"),
+      c("10 automation + dashboard"),
+      c("01 chatbot FAQ từ kho nội dung"),
+    ],
+    cta: "Tư vấn gói AI Enabled",
+  },
+];
+
+/** Nguyên tắc báo giá chung của 5 nhóm (trang 03 hồ sơ). */
+export const fullServicePricingNote =
+  "Đơn giá ghi bằng VNĐ, chưa bao gồm VAT, ngân sách quảng cáo và các chi phí bên thứ ba. Khách hàng được báo giá chính thức sau buổi khảo sát phạm vi.";
+
 /** Các khoản KHÔNG nằm trong phí dịch vụ — hiển thị ở mọi bảng giá. */
 export const costSeparation: readonly { title: string; body: string }[] = [
   { title: "Ngân sách quảng cáo", body: "Doanh nghiệp trả trực tiếp cho nền tảng, tách khỏi phí dịch vụ." },
@@ -251,7 +587,37 @@ export const costSeparation: readonly { title: string; body: string }[] = [
   { title: "Thanh toán (Marketing)", body: "50% trước khi triển khai, 50% theo mốc giữa kỳ / nghiệm thu thoả thuận." },
 ];
 
-export const allPackages: readonly PricingPackage[] = [...marketingPackages, ...aiAgentPackages];
+export const allPackages: readonly PricingPackage[] = [
+  ...marketingPackages,
+  ...aiAgentPackages,
+  ...azPackages,
+  ...packagingPackages,
+  ...productionPackages,
+  ...socialPackages,
+  ...digitalPackages,
+];
+
+/** Tên dòng sản phẩm — hiển thị trong email lead ("Gói quan tâm"). */
+export const productLineLabel: Readonly<Record<ProductLine, string>> = {
+  marketing: "Marketing",
+  "ai-agent": "AI Agent",
+  az: "Vận hành A–Z",
+  packaging: "Thiết kế bao bì",
+  production: "Sản xuất hình ảnh",
+  social: "Truyền thông Fanpage",
+  digital: "Chuyển đổi số",
+};
+
+/** Dòng sản phẩm → mã phân loại lead (`leadCategories` trong leads.ts). */
+export const productLineCategory: Readonly<Record<ProductLine, string>> = {
+  marketing: "marketing-thue-ngoai",
+  "ai-agent": "ai-agent",
+  az: "van-hanh-a-z",
+  packaging: "thiet-ke-bao-bi",
+  production: "san-xuat-media",
+  social: "truyen-thong-fanpage",
+  digital: "chuyen-doi-so",
+};
 
 export function findPackage(id: string | null | undefined): PricingPackage | undefined {
   return allPackages.find((p) => p.id === id);

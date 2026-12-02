@@ -220,7 +220,10 @@ function DesktopItem({ item, active }: { item: NavItem; active: boolean }) {
         <div className="rounded-block border border-line bg-ink-2/97 p-3 shadow-[0_30px_70px_-30px_rgba(0,0,0,0.85)] backdrop-blur-xl">
           {item.children.map((c) => (
             <Link key={c.href} href={c.href} className="block rounded-2xl px-4 py-3 transition-colors hover:bg-surface">
-              <span className="block text-sm font-semibold text-fg">{c.label}</span>
+              <span className="flex items-center gap-2 text-sm font-semibold text-fg">
+                {c.label}
+                {c.badge && <span className="rounded-full bg-brand px-2 py-0.5 text-[10px] font-bold text-brand-ink">{c.badge}</span>}
+              </span>
               {c.desc && <span className="mt-0.5 block text-xs text-fg-dim">{c.desc}</span>}
             </Link>
           ))}
@@ -272,8 +275,9 @@ function MobileItem({
         <ul className="flex flex-col gap-1 pb-4 pl-9">
           {item.children.map((c) => (
             <li key={c.href}>
-              <Link href={c.href} onClick={onNavigate} className="block py-2 text-[15px] text-fg-muted hover:text-brand">
+              <Link href={c.href} onClick={onNavigate} className="flex items-center gap-2 py-2 text-[15px] text-fg-muted hover:text-brand">
                 {c.label}
+                {c.badge && <span className="rounded-full bg-brand px-2 py-0.5 text-[10px] font-bold text-brand-ink">{c.badge}</span>}
               </Link>
             </li>
           ))}

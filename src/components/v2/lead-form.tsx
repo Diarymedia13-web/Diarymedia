@@ -6,7 +6,7 @@ import { site } from "@/lib/site";
 import { sendLeadToReach } from "@/lib/reach";
 import { readUtm, track } from "@/lib/track";
 import { companySizes, leadBudgets, leadCategories } from "@/content/leads";
-import { allPackages, type ProductLine } from "@/content/pricing";
+import { allPackages, productLineCategory, productLineLabel, type ProductLine } from "@/content/pricing";
 import { cx } from "@/components/ui";
 
 /**
@@ -25,6 +25,11 @@ const lineOf: Record<string, ProductLine | undefined> = {
   "marketing-thue-ngoai": "marketing",
   "ai-agent": "ai-agent",
   "do-mi": "ai-agent",
+  "van-hanh-a-z": "az",
+  "thiet-ke-bao-bi": "packaging",
+  "san-xuat-media": "production",
+  "truyen-thong-fanpage": "social",
+  "chuyen-doi-so": "digital",
 };
 
 type Status = "idle" | "sending" | "error";
@@ -43,7 +48,7 @@ export default function LeadForm({ defaultCategory = "" }: { defaultCategory?: s
     if (g && allPackages.some((p) => p.id === g)) {
       setPkg(g);
       const p = allPackages.find((x) => x.id === g);
-      if (!c && p) setCategory(p.line === "marketing" ? "marketing-thue-ngoai" : "ai-agent");
+      if (!c && p) setCategory(productLineCategory[p.line]);
       track("package_select", { package_id: g });
     }
   }, []);
@@ -76,7 +81,7 @@ export default function LeadForm({ defaultCategory = "" }: { defaultCategory?: s
     data.append("subject", `[${site.name}] Lead mới · ${categoryLabel}${pkgObj ? ` · Gói ${pkgObj.name}` : ""}`);
     data.append("from_name", `Website ${site.name}`);
     data.append("Phân loại lead", categoryLabel);
-    data.append("Gói quan tâm", pkgObj ? `${pkgObj.line === "marketing" ? "Marketing" : "AI Agent"} · Gói ${pkgObj.no} ${pkgObj.name}` : "Chưa chọn");
+    data.append("Gói quan tâm", pkgObj ? `${productLineLabel[pkgObj.line]} · Gói ${pkgObj.no} ${pkgObj.name}` : "Chưa chọn");
     data.append("Trang gửi", window.location.pathname);
     data.append("Nguồn khách", Object.entries(utm).map(([k, v]) => `${k}=${v}`).join(" · ") || "Không rõ");
 

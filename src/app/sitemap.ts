@@ -7,6 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
   const routes = [
     { path: "/", priority: 1 },
+    { path: "/van-hanh-truyen-thong/", priority: 0.95 },
     { path: "/marketing-thue-ngoai/", priority: 0.95 },
     { path: "/marketing-thue-ngoai/bang-gia/", priority: 0.9 },
     { path: "/ai-agent/", priority: 0.95 },

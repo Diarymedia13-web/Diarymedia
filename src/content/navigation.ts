@@ -6,6 +6,8 @@ export interface NavLink {
   readonly href: string;
   readonly label: string;
   readonly desc?: string;
+  /** Nhãn nhỏ cạnh tên mục, vd. "Mới". */
+  readonly badge?: string;
 }
 
 export interface NavItem {
@@ -21,6 +23,12 @@ export const mainNav: readonly NavItem[] = [
     label: "Giải pháp",
     href: "/giai-phap/",
     children: [
+      {
+        href: "/van-hanh-truyen-thong/",
+        label: "Vận hành truyền thông A–Z",
+        desc: "Full-service 90 ngày · bảng giá 5 nhóm dịch vụ",
+        badge: "Mới",
+      },
       { href: "/giai-phap/#giai-phap-doanh-nghiep", label: "Giải pháp doanh nghiệp", desc: "Chiến lược, chuyển đổi số, website, quảng cáo" },
       { href: "/giai-phap/#san-xuat-sang-tao", label: "Sản xuất sáng tạo", desc: "TVC, video, sự kiện, livestream, nhiếp ảnh" },
       { href: "/ai-agent/giai-phap-doanh-nghiep/#theo-nganh", label: "Giải pháp theo ngành", desc: "SME, F&B, đặc sản, phân phối…" },
@@ -58,6 +66,7 @@ export const footerColumns: readonly { title: string; links: readonly NavLink[] 
   {
     title: "Sản phẩm",
     links: [
+      { href: "/van-hanh-truyen-thong/", label: "Vận hành truyền thông A–Z" },
       { href: "/marketing-thue-ngoai/", label: "Phòng Marketing thuê ngoài" },
       { href: "/marketing-thue-ngoai/bang-gia/", label: "Bảng giá Marketing" },
       { href: "/ai-agent/", label: "AI Agent cho doanh nghiệp" },

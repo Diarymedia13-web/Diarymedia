@@ -10,8 +10,11 @@ import { pillars } from "@/content/ecosystem";
 import { diaryOneModules, doMi, productJourney } from "@/content/ai";
 import { marketingSpecialties } from "@/content/marketing";
 import { aiAgentPackages, confirmedFromPrice, marketingPackages, type PricingPackage } from "@/content/pricing";
+import { fullService, serviceGroups } from "@/content/full-service";
+import { azSerif } from "@/lib/fonts-az";
+import AzMotes from "@/components/az/az-motes";
 import { consultHref } from "@/content/leads";
-import { formatVnd, isVisible } from "@/content/status";
+import { formatMillions, formatVnd, isVisible } from "@/content/status";
 import { ButtonLink, Container, SectionHead, SectionLabel, cx } from "@/components/ui";
 import { EcosystemMap, HumanAiModel } from "./diagrams";
 import { StatusBadge } from "./sections";
@@ -58,6 +61,80 @@ export function HomePillars() {
             </ul>
           </article>
         ))}
+      </div>
+    </Container>
+  );
+}
+
+/* 02b — Vận hành truyền thông A–Z (Full-Service Brand Operations) */
+export function HomeFullService() {
+  const prices = (g: (typeof serviceGroups)[number]) => g.packages.map((p) => p.price ?? 0).filter(Boolean);
+  const az = serviceGroups[0];
+  return (
+    <Container className={cx("mt-24 sm:mt-32", azSerif.variable)}>
+      <div className="grain relative isolate overflow-hidden rounded-hero border border-brand/25 bg-[radial-gradient(120%_90%_at_85%_10%,rgba(243,154,98,0.22),transparent_60%),linear-gradient(150deg,#3a1710_0%,#1f0e0a_60%,#160b08_100%)]">
+        <div className="relative z-10 grid items-center gap-6 lg:grid-cols-12">
+          <div className="p-7 sm:p-12 lg:col-span-7 lg:pr-0">
+            <p className="flex flex-wrap items-center gap-3">
+              <span className="rounded-full bg-brand px-2.5 py-1 text-[11px] font-bold text-brand-ink">Mới</span>
+              <span className="t-label text-brand">{fullService.en}</span>
+            </p>
+            <h2 className="mt-5 font-extrabold leading-[1.02] tracking-[-0.035em]" style={{ fontFamily: "var(--font-display)" }}>
+              <span className="block text-[clamp(2rem,4vw,3.3rem)]">Vận hành truyền thông</span>
+              <span className="az-serif text-gradient-brand block pr-2 text-[clamp(3.6rem,8vw,6.6rem)] leading-[0.95]">A–Z</span>
+            </h2>
+            <p className="t-lead mt-5 max-w-xl">
+              {fullService.promise} Chiến lược thương hiệu, bao bì, sản xuất hình ảnh, Fanpage, chuyển đổi số và AI trong một hệ thống — gói trọn{" "}
+              {az.unitNote.split(" / ")[0]} chỉ từ {formatMillions(Math.min(...prices(az)))} triệu.
+            </p>
+            <ul className="mt-7 grid gap-2 sm:grid-cols-2">
+              {serviceGroups.map((g) => {
+                const ps = prices(g);
+                return (
+                  <li key={g.slug}>
+                    <Link
+                      href={`${fullService.path}#bang-gia-${g.slug}`}
+                      className="group flex items-center justify-between gap-3 rounded-2xl border border-line bg-ink/40 px-4 py-3 text-sm transition-colors hover:border-brand/50"
+                    >
+                      <span>
+                        <span className="mr-2 font-mono text-[11px] text-brand">{g.no}</span>
+                        <span className="font-semibold">{g.name}</span>
+                      </span>
+                      <span className="shrink-0 text-xs text-fg-muted group-hover:text-brand-light">
+                        {formatMillions(Math.min(...ps))}–{formatMillions(Math.max(...ps))} tr
+                      </span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <ButtonLink href={fullService.path} variant="solid" track="Home · Khám phá Vận hành A–Z">
+                Khám phá Vận hành A–Z
+              </ButtonLink>
+              <ButtonLink href={`${fullService.path}#bang-gia`} variant="outline-ink" track="Home · Bảng giá Vận hành A–Z">
+                Xem bảng giá 5 nhóm
+              </ButtonLink>
+            </div>
+          </div>
+
+          <div className="relative mx-auto w-full max-w-[460px] px-6 pb-0 lg:col-span-5 lg:max-w-none lg:px-0 lg:pr-8" aria-hidden>
+            <div className="relative aspect-[4/4.4] w-full">
+              <span className="absolute left-1/2 top-[4%] -translate-x-1/2 az-serif text-[clamp(6rem,14vw,11rem)] leading-none text-brand/15">A–Z</span>
+              <div className="az-arch" style={{ bottom: 0, height: "72%", width: "70%" }} />
+              <span className="az-gem" style={{ left: "calc(50% - 9px)", top: "calc(28% - 9px)" }} />
+              <Image
+                src="/images/van-hanh-a-z/domi-hero.webp"
+                alt=""
+                width={1014}
+                height={988}
+                sizes="(max-width: 1024px) 90vw, 440px"
+                className="absolute bottom-0 left-1/2 w-[96%] max-w-none -translate-x-1/2 [mask-image:linear-gradient(to_bottom,#000_84%,transparent)]"
+              />
+              <AzMotes count={14} seed={9} />
+            </div>
+          </div>
+        </div>
       </div>
     </Container>
   );

@@ -55,3 +55,8 @@ export const featureStatusMeta: Record<FeatureStatus, { label: string; tone: str
 export function formatVnd(value: number): string {
   return `${value.toLocaleString("vi-VN").replace(/,/g, ".")}đ`;
 }
+
+/** 100_000_000 → "100" — dùng khi đơn vị "triệu" ghi riêng bên cạnh. */
+export function formatMillions(value: number): string {
+  return (value / 1_000_000).toLocaleString("vi-VN");
+}
