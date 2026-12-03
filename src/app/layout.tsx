@@ -122,7 +122,9 @@ const jsonLd = {
       email: site.contact.email,
       address: {
         "@type": "PostalAddress",
-        addressLocality: "Đà Nẵng",
+        streetAddress: site.contact.streetAddress,
+        addressLocality: site.contact.addressLocality,
+        addressRegion: site.contact.addressRegion,
         addressCountry: "VN",
       },
       openingHoursSpecification: {

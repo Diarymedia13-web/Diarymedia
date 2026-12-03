@@ -27,7 +27,12 @@ export const site = {
     facebookLabel: "facebook.com/diarymedia13",
     zalo: "https://zalo.me/0948801108",
     messenger: "https://m.me/diarymedia13",
-    address: "Đà Nẵng, Việt Nam",
+    // Địa chỉ theo đơn vị hành chính mới (từ 1/7/2025, Quảng Nam sáp nhập vào TP Đà Nẵng).
+    // Địa chỉ cũ: Đường số 5, thôn Định Phước, xã Núi Thành, tỉnh Quảng Nam.
+    address: "Đường số 5, thôn Định Phước, xã Núi Thành, TP Đà Nẵng",
+    streetAddress: "Đường số 5, thôn Định Phước",
+    addressLocality: "Xã Núi Thành",
+    addressRegion: "Đà Nẵng",
     workingHours: "Thứ 2 – Thứ 7 · 08:00 – 18:00",
   },
 
