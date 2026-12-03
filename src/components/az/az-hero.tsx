@@ -169,7 +169,7 @@ export default function AzHero({ children }: { children: ReactNode }) {
                 <div className="az-pop az-pop-domi absolute inset-0">
                   <Image
                     src="/images/van-hanh-a-z/domi-hero.webp"
-                    alt=""
+                    alt="ĐỖ MI — nhân sự AI của Diary Media"
                     width={1014}
                     height={988}
                     priority

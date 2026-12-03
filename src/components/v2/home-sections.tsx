@@ -125,7 +125,7 @@ export function HomeFullService() {
               <span className="az-gem" style={{ left: "calc(50% - 9px)", top: "calc(28% - 9px)" }} />
               <Image
                 src="/images/van-hanh-a-z/domi-hero.webp"
-                alt=""
+                alt="ĐỖ MI — nhân sự AI của Diary Media"
                 width={1014}
                 height={988}
                 sizes="(max-width: 1024px) 90vw, 440px"

@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { ArrowUpRight, X } from "lucide-react";
 import { projects, projectCategories, type Project } from "@/lib/projects";
@@ -155,6 +156,12 @@ function ProjectDialog({ project, onClose }: { project: Project; onClose: () => 
               <h3 className="t-h2 mt-4">{project.title}</h3>
               <p className="mt-3 text-sm font-semibold text-fg-muted">Khách hàng · {project.client}</p>
               <p className="t-lead mt-6">{project.summary}</p>
+              <Link
+                href={`/du-an/${project.slug}/`}
+                className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-brand hover:text-brand-light"
+              >
+                Xem trang dự án <ArrowUpRight size={16} aria-hidden />
+              </Link>
             </div>
 
             <div className="lg:col-span-4 lg:col-start-9">

@@ -37,18 +37,26 @@ const jetbrains = JetBrains_Mono({
 
 const isDemo = process.env.NEXT_PUBLIC_DEMO === "1";
 
+/* Tiêu đề & mô tả trang chủ cho Google: đặt dịch vụ cốt lõi + địa phương lên đầu.
+   Mô tả giữ dưới ~160 ký tự để không bị cắt trên trang kết quả. */
+const homeTitle = `${site.name} — Sản xuất TVC, phim doanh nghiệp tại Đà Nẵng`;
+const homeDescription =
+  "Diary Media sản xuất TVC, phim doanh nghiệp, quay sự kiện, livestream tại Đà Nẵng và vận hành truyền thông A–Z, ứng dụng AI cho doanh nghiệp.";
+
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} — Giải pháp truyền thông toàn diện cho doanh nghiệp`,
+    default: homeTitle,
     template: `%s — ${site.name}`,
   },
-  description: site.description,
+  description: homeDescription,
   keywords: [
     "giải pháp truyền thông",
     "agency truyền thông",
     "chiến lược truyền thông",
     "sản xuất TVC",
+    "sản xuất phim doanh nghiệp Đà Nẵng",
+    "quay TVC Đà Nẵng",
     "quay phim sự kiện Đà Nẵng",
     "thiết kế website doanh nghiệp",
     "chạy quảng cáo",
@@ -67,14 +75,14 @@ export const metadata: Metadata = {
     locale: site.locale,
     url: site.url,
     siteName: site.name,
-    title: `${site.name} — Giải pháp truyền thông toàn diện cho doanh nghiệp`,
-    description: site.description,
+    title: homeTitle,
+    description: homeDescription,
     images: [{ url: "/images/brand/diary-cover.jpg", width: 2048, height: 780, alt: site.name }],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} — Giải pháp truyền thông toàn diện`,
-    description: site.description,
+    title: homeTitle,
+    description: homeDescription,
     images: ["/images/brand/diary-cover.jpg"],
   },
   // Bản demo (build với NEXT_PUBLIC_DEMO=1) bị chặn lập chỉ mục, tránh Google
@@ -94,27 +102,67 @@ export const viewport: Viewport = {
   // Không đặt maximumScale — người dùng phải luôn phóng to được trang.
 };
 
+/* Dữ liệu có cấu trúc: giúp Google và các công cụ AI nhận đúng Diary Media là
+   ai, ở đâu, làm gì. Chỉ ghi thông tin đã có trong site.ts — không thêm số liệu. */
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  name: site.name,
-  description: site.description,
-  url: site.url,
-  telephone: site.contact.phoneIntl,
-  email: site.contact.email,
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Đà Nẵng",
-    addressCountry: "VN",
-  },
-  sameAs: [site.contact.facebook],
-  founder: {
-    "@type": "Person",
-    name: site.founder.name,
-    jobTitle: site.founder.role,
-  },
-  areaServed: "VN",
-  priceRange: "$$",
+  "@graph": [
+    {
+      "@type": ["ProfessionalService", "Organization"],
+      "@id": `${site.url}/#organization`,
+      name: site.name,
+      legalName: site.legalName,
+      taxID: site.legalId,
+      slogan: site.tagline,
+      description: site.description,
+      url: site.url,
+      logo: `${site.url}/images/brand/diary-mark.png`,
+      image: `${site.url}/images/brand/diary-cover.jpg`,
+      telephone: site.contact.phoneIntl,
+      email: site.contact.email,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Đà Nẵng",
+        addressCountry: "VN",
+      },
+      openingHoursSpecification: {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+        opens: "08:00",
+        closes: "18:00",
+      },
+      sameAs: [site.contact.facebook, site.contact.zalo],
+      founder: {
+        "@type": "Person",
+        name: site.founder.name,
+        jobTitle: site.founder.role,
+      },
+      areaServed: [
+        { "@type": "City", name: "Đà Nẵng" },
+        { "@type": "Country", name: "Việt Nam" },
+      ],
+      knowsAbout: [
+        "Sản xuất TVC",
+        "Phim doanh nghiệp",
+        "Brand film",
+        "Quay phim sự kiện",
+        "Livestream",
+        "Chụp ảnh sản phẩm",
+        "Chiến lược truyền thông",
+        "Marketing thuê ngoài",
+        "AI Agent cho doanh nghiệp",
+      ],
+      priceRange: "$$",
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${site.url}/#website`,
+      url: site.url,
+      name: site.name,
+      inLanguage: "vi-VN",
+      publisher: { "@id": `${site.url}/#organization` },
+    },
+  ],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

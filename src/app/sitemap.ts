@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/lib/site";
+import { projects } from "@/lib/projects";
 
 export const dynamic = "force-static";
 
@@ -26,7 +27,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/xoa-du-lieu/", priority: 0.2 },
   ];
 
-  return routes.map(({ path, priority }) => ({
+  const projectRoutes = projects.map((p) => ({ path: `/du-an/${p.slug}/`, priority: 0.6 }));
+
+  return [...routes, ...projectRoutes].map(({ path, priority }) => ({
     url: `${site.url}${path}`,
     lastModified: now,
     changeFrequency: "monthly" as const,

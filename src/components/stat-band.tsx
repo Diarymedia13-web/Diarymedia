@@ -49,7 +49,15 @@ export default function StatBand() {
 }
 
 function Counter({ to, run }: { to: number; run: boolean }) {
-  const [n, setN] = useState(0);
+  // HTML tĩnh phải chứa SỐ THẬT: Google, AI và người tắt JS đọc HTML chứ không
+  // chạy hiệu ứng. Chỉ khi trình duyệt đã sẵn sàng mới hạ về 0 để đếm lên.
+  const [n, setN] = useState(to);
+
+  useEffect(() => {
+    if (run) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    setN(0);
+  }, [run]);
 
   useEffect(() => {
     if (!run) return;

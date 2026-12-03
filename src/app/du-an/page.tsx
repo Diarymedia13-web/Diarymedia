@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { projects } from "@/lib/projects";
 import { Container, SectionHead } from "@/components/ui";
 import { CtaBlock, PageHero } from "@/components/blocks";
 import WorkGallery from "@/components/work-gallery";
@@ -51,6 +53,22 @@ export default function ProjectsPage() {
         <div className="mt-14">
           <WorkGallery />
         </div>
+      </Container>
+
+      <Container className="mt-20 sm:mt-24">
+        <nav aria-labelledby="project-index">
+          <h2 id="project-index" className="t-label mb-5 text-fg-dim">Mục lục dự án</h2>
+          <ul className="grid gap-x-8 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
+            {projects.map((p) => (
+              <li key={p.slug}>
+                <Link href={`/du-an/${p.slug}/`} className="group block text-[15px] text-fg-muted hover:text-fg">
+                  <span className="font-semibold text-fg group-hover:text-brand-light">{p.title}</span>
+                  <span className="text-fg-dim"> · {p.client}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </Container>
 
       <Container className="mt-24 sm:mt-32">
